@@ -1,8 +1,9 @@
 # Venv
-/.venv
+.venv/
 /__pycache__
 
 # Manually added
+.depr/
 *.DS_Store
 *.csv
 # *.png
