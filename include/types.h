@@ -5,23 +5,6 @@
 
 typedef uint64_t Bitboard;
 
-// 2^4 = 16 and we only have 12 different pieces to track
-// cppp where c is color bit and ppp are three piece bits
-// c=1: white, c=0: black
-// empty 0 cppp = 0000 0
-// p 1     cppp = 0001 1
-// n 2     cppp = 0010 2
-// b 3     cppp = 0011 3
-// r 4     cppp = 0100 4
-// q 5     cppp = 0101 5
-// k 6     cppp = 0110 6
-// P 7     cppp = 1001 9  = 8 + 1
-// N 8     cppp = 1010 10 = 8 + 2
-// B 9     cppp = 1011 11 = 8 + 3
-// R 10    cppp = 1100 12 = 8 + 4
-// Q 11    cppp = 1101 13 = 8 + 5
-// K 12    cppp = 1110 14 = 8 + 6
-
 enum { FILE_A, FILE_B, FILE_C, FILE_D, FILE_E, FILE_F, FILE_G, FILE_H };
 enum { RANK_8, RANK_7, RANK_6, RANK_5, RANK_4, RANK_3, RANK_2, RANK_1 };
 enum { P, N, B, R, Q, K, EMPTY };
@@ -39,6 +22,23 @@ enum {
 
 #endif
 
+
+// 2^4 = 16 and we only have 12 different pieces to track
+// cppp where c is color bit and ppp are three piece bits
+// c=1: white, c=0: black
+// empty 0 cppp = 0000 0
+// p 1     cppp = 0001 1
+// n 2     cppp = 0010 2
+// b 3     cppp = 0011 3
+// r 4     cppp = 0100 4
+// q 5     cppp = 0101 5
+// k 6     cppp = 0110 6
+// P 7     cppp = 1001 9  = 8 + 1
+// N 8     cppp = 1010 10 = 8 + 2
+// B 9     cppp = 1011 11 = 8 + 3
+// R 10    cppp = 1100 12 = 8 + 4
+// Q 11    cppp = 1101 13 = 8 + 5
+// K 12    cppp = 1110 14 = 8 + 6
 
 
 // char fen_start[57] = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
