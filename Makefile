@@ -22,7 +22,7 @@ $(EXEC): $(OBJ)  # target: prerequisites
 all: $(EXEC)
 
 run: $(EXEC)
-	./$(EXEC)
+	@./$(EXEC)
 
 clean:
 	rm -f $(OBJ) $(DEP) $(EXEC)

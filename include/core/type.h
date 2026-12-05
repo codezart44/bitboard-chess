@@ -4,10 +4,13 @@
 #include <stdint.h>
 
 typedef uint64_t Bitboard;
+typedef uint8_t  Square;
+typedef bool     Bit;
+typedef uint16_t Move;
 
 enum { FILE_A, FILE_B, FILE_C, FILE_D, FILE_E, FILE_F, FILE_G, FILE_H };
 enum { RANK_8, RANK_7, RANK_6, RANK_5, RANK_4, RANK_3, RANK_2, RANK_1 };
-enum { P, N, B, R, Q, K, EMPTY };
+enum { NO_PIECE, P, N, B, R, Q, K };
 enum { BLACK, WHITE };
 enum {
     A8, B8, C8, D8, E8, F8, G8, H8,
@@ -17,11 +20,30 @@ enum {
     A4, B4, C4, D4, E4, F4, G4, H4,
     A3, B3, C3, D3, E3, F3, G3, H3,
     A2, B2, C2, D2, E2, F2, G2, H2,
-    A1, B1, C1, D1, E1, F1, G1, H1
+    A1, B1, C1, D1, E1, F1, G1, H1, NO_SQUARE
+};
+enum {
+    CASTLE_WK = 0b1000,
+    CASTLE_WQ = 0b0100,
+    CASTLE_BK = 0b0010,
+    CASTLE_BQ = 0b0001,
+    CASTLING_RIGHTS = CASTLE_WK | CASTLE_WQ | CASTLE_BK | CASTLE_BQ,  // KQkq
+};
+enum {  // special moves (2 bits)
+    MOVE_ORDINARY  = 0b00,
+    MOVE_CASTLING  = 0b01,
+    MOVE_ENPASSANT = 0b10,
+    MOVE_PROMOTION = 0b11,
+};
+enum {  // promotion piece, same as pieces with offset of 2.
+    NO_PROMOTION     = 0b00,
+    PROMOTION_KNIGHT = 0b00,
+    PROMOTION_BISHOP = 0b01,
+    PROMOTION_ROOK   = 0b10,
+    PROMOTION_QUEEN  = 0b11,
 };
 
 #endif
-
 
 // 2^4 = 16 and we only have 12 different pieces to track
 // cppp where c is color bit and ppp are three piece bits
@@ -39,24 +61,3 @@ enum {
 // R 10    cppp = 1100 12 = 8 + 4
 // Q 11    cppp = 1101 13 = 8 + 5
 // K 12    cppp = 1110 14 = 8 + 6
-
-
-// char fen_start[57] = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-
-
-
-// Bitboard pieces[6] = {
-//     0b0000000011111111000000000000000000000000000000001111111100000000ULL,  // p
-//     0b0100001000000000000000000000000000000000000000000000000001000010ULL,  // n
-//     0b0010010000000000000000000000000000000000000000000000000000100100ULL,  // b
-//     0b1000000100000000000000000000000000000000000000000000000010000001ULL,  // r
-//     0b0000100000000000000000000000000000000000000000000000000000001000ULL,  // q
-//     0b0001000000000000000000000000000000000000000000000000000000010000ULL,  // k
-// };
-
-// Bitboard colors[2] = {
-//     0b1111111111111111000000000000000000000000000000000000000000000000ULL,  // W
-//     0b0000000000000000000000000000000000000000000000001111111111111111ULL,  // B
-// };
-// char ascii[13] = "PNBRQKpnbrqk\0";
-// unsigned int castling = 0b1111;  // WK, WQ, BK, BQ

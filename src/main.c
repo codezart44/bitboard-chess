@@ -1,29 +1,24 @@
-#include <stdlib.h>
 #include <stdio.h>
+#include <inttypes.h>
 
-// #include "const.h"
-#include "boardio.h"
+#include "core/type.h"
+#include "core/mask.h"
+#include "core/move.h"
+#include "core/position.h"
+#include "core/bitop.h"
+#include "utils/boardio.h"
 
-void print_board(Board *board) {
-    for (int i = 0; i < 8; i++) {
-        for (int j = 0; j < 0; j++) {
-            int square = i * j + j;
-            printf("%zu ", *board & (0b1 << square));
-        }
-        printf("\n");
-    }
-}
 
-void flip_bit(Board *board, Index square) {
-    *board ^= (0b1 << square);
-}
+int main() {
+    // static const char fen_start[] = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";  // 57 long
+    // Position position = parse_fen(fen_start);
+    // print_board(&position);
+    
+    Move move = move_encode(E5, D6, MOVE_ENPASSANT, PROMOTION_ROOK);
+    
 
-void set_bit(Board *board, Index square) {
-    *board |= (0b1 << square); 
-}
 
-Bit get_bit(Board *board, Index square) {
-    return (*board >> square) & 0b1;
+    return 0;
 }
 
 // and &
@@ -44,23 +39,18 @@ Bit get_bit(Board *board, Index square) {
 // 1 0 1
 // 1 1 0
 
-int main() {
-    Board board = 0b11101110101010101ULL;
-    print_board(&board);
 
-    // printf("%c\n", ascii[WP]);
-    // printf("%c\n", ascii[WN]);
-    // printf("%c\n", ascii[WB]);
-    // printf("%c\n", ascii[WR]);
-    // printf("%c\n", ascii[WQ]);
-    // printf("%c\n", ascii[WK]);
+// Bitboard pieces[6] = {
+//     0b0000000011111111000000000000000000000000000000001111111100000000ULL,  // p
+//     0b0100001000000000000000000000000000000000000000000000000001000010ULL,  // n
+//     0b0010010000000000000000000000000000000000000000000000000000100100ULL,  // b
+//     0b1000000100000000000000000000000000000000000000000000000010000001ULL,  // r
+//     0b0000100000000000000000000000000000000000000000000000000000001000ULL,  // q
+//     0b0001000000000000000000000000000000000000000000000000000000010000ULL,  // k
+// };
 
-    // printf("%c\n", ascii[BP]);
-    // printf("%c\n", ascii[BN]);
-    // printf("%c\n", ascii[BB]);
-    // printf("%c\n", ascii[BR]);
-    // printf("%c\n", ascii[BQ]);
-    // printf("%c\n", ascii[BK]);
+// Bitboard colors[2] = {
+//     0b1111111111111111000000000000000000000000000000000000000000000000ULL,  // W
+//     0b0000000000000000000000000000000000000000000000001111111111111111ULL,  // B
+// };
 
-    return 0;
-}
