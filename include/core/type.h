@@ -12,7 +12,6 @@ typedef uint16_t Move;
 enum { FILE_A, FILE_B, FILE_C, FILE_D, FILE_E, FILE_F, FILE_G, FILE_H };
 enum { RANK_8, RANK_7, RANK_6, RANK_5, RANK_4, RANK_3, RANK_2, RANK_1 };
 enum { NO_PIECE, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING };
-// enum { NO_PIECE, P, N, B, R, Q, K };
 enum { BLACK, WHITE };
 enum {
     A8, B8, C8, D8, E8, F8, G8, H8,
