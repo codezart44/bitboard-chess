@@ -5,6 +5,7 @@
 #include <stdbool.h>
 
 #include "core/type.h"
+#include "core/move.h"
 #include "core/position.h"
 #include "core/bitop.h"
 #include "utils/boardio.h"
@@ -64,7 +65,7 @@ static const uint8_t map_fen_spaces[256] = {
     ['8'] = 8,
 };
 
-static void parse_boards(Bitboard pieces[], Bitboard colors[], uint8_t squares[], const char **fen) {
+static void parse_boards(Position *position, const char **fen) {
     Square square = A8;
 
     while (**fen != ' ' && **fen != '\0') {
@@ -78,11 +79,7 @@ static void parse_boards(Bitboard pieces[], Bitboard colors[], uint8_t squares[]
         } else {
             uint8_t code = map_fen_pieces[chr];
             assert(code != NO_PIECE);
-            Bit     color = code >> 3;
-            uint8_t piece = code & 0b0111;
-            pieces[piece] = bit_set(pieces[piece], square);
-            colors[color] = bit_set(colors[color], square);
-            squares[square] = code;
+            position_put(position, square, code);
             square++;
         }
     }
@@ -165,12 +162,7 @@ static uint16_t parse_full_moves(const char **fen) {
 Position parse_fen(const char fen[]) {
     Position position = {0};
     
-    parse_boards(
-        position.pieces, 
-        position.colors, 
-        position.squares, 
-        &fen
-    );
+    parse_boards(&position, &fen);
     position.side       = parse_side(&fen);
     position.castling   = parse_castling(&fen);
     position.en_passant = parse_en_passant(&fen);

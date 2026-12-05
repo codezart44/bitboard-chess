@@ -18,5 +18,6 @@ typedef struct {
 void    position_put(Position *position, Square square, uint8_t code);
 uint8_t position_pop(Position *position, Square square);
 void    position_move(Position *position, Move move);
+// void    position_undo(Position *position, Move move); ??
 
 #endif

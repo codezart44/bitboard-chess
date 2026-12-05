@@ -2,6 +2,7 @@
 #define CHESS_TYPES_H
 
 #include <stdint.h>
+#include <assert.h>
 
 typedef uint64_t Bitboard;
 typedef uint8_t  Square;
@@ -10,7 +11,8 @@ typedef uint16_t Move;
 
 enum { FILE_A, FILE_B, FILE_C, FILE_D, FILE_E, FILE_F, FILE_G, FILE_H };
 enum { RANK_8, RANK_7, RANK_6, RANK_5, RANK_4, RANK_3, RANK_2, RANK_1 };
-enum { NO_PIECE, P, N, B, R, Q, K };
+enum { NO_PIECE, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING };
+// enum { NO_PIECE, P, N, B, R, Q, K };
 enum { BLACK, WHITE };
 enum {
     A8, B8, C8, D8, E8, F8, G8, H8,
@@ -42,6 +44,40 @@ enum {  // promotion piece, same as pieces with offset of 2.
     PROMOTION_ROOK   = 0b10,
     PROMOTION_QUEEN  = 0b11,
 };
+
+
+static inline uint8_t code_encode(uint8_t piece, uint8_t color) {
+    assert(PAWN <= piece && piece <= KING);
+    assert(color <= WHITE);
+    return (color << 3) | piece;
+}
+
+static inline uint8_t code_piece(uint8_t code) {
+    assert(code <= 0b1111);
+    uint8_t piece = code & 0b111;
+    assert(piece <= KING);
+    return piece;
+}
+
+static inline uint8_t code_color(uint8_t code) {
+    assert(code <= 0b1111);
+    uint8_t color = code >> 3;
+    assert(color <= WHITE);
+    return color;
+}
+
+
+static inline uint8_t file(Square square) {
+    return square & 0b111;  // square % 8
+}
+
+static inline uint8_t rank(Square square) {
+    return square >> 3;     // square / 8
+}
+
+static inline Square square_at(uint8_t file, uint8_t rank) {
+    return rank << 3 | file;
+}
 
 #endif
 

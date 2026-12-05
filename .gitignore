@@ -5,6 +5,8 @@
 # *.png
 *.jpg
 *.jpeg
+*.o
+*.d
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
